@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Compre Seguro Tecno - Informática, Segurança e Energia Solar</title>
+    <!-- Carregando Tailwind CSS para um design moderno e responsivo -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Configuração do Tailwind para usar a fonte Inter e cores personalizadas -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'primary-blue': '#1e40af', // Azul escuro para destaque
+                        'secondary-green': '#059669', // Verde para Energia Solar/Segurança
+                        'background-light': '#f9fafb',
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                }
+            }
+        }
+    </script>
+    <!-- Fonte Inter do Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap" rel="stylesheet">
+    <style>
+        /* Estilo para garantir a suavidade das transições do Tailwind */
+        .transition-all { transition: all 0.3s ease-in-out; }
+    </style>
+</head>
+<body class="bg-background-light font-sans text-gray-800">
+
+    <!-- Seção do Cabeçalho e Navegação -->
+    <header class="bg-white shadow-md sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center py-4">
+                <!-- Logotipo/Nome da Marca -->
+                <a href="#" class="text-2xl font-extrabold text-primary-blue flex items-center">
+                    <span class="text-4xl mr-2 text-secondary-green">⚡</span>
+                    PN SEG<span class="text-secondary-green">Energia Solar</span>
+                </a>
+
+                <!-- Navegação Principal (Desktop) -->
+                <nav class="hidden md:flex items-center space-x-6 lg:space-x-8">
+                    <a href="#informatica" class="text-gray-600 hover:text-primary-blue font-medium transition-all">Informática</a>
+                    <a href="#seguranca" class="text-gray-600 hover:text-primary-blue font-medium transition-all">Câmeras de Segurança</a>
+                    <a href="#solar" class="text-gray-600 hover:text-primary-blue font-medium transition-all">Energia Solar</a>
+                    
+                    <!-- Ícone do Carrinho de Compras -->
+                    <button id="cart-button" class="relative p-2 rounded-full text-gray-600 hover:text-primary-blue hover:bg-gray-100 transition-all">
+                        <!-- SVG do Carrinho -->
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"></path></svg>
+                        <!-- Contador de Itens -->
+                        <span id="cart-count" class="absolute top-0 right-0 inline-flex items-center justify-center px-2 py-1 text-xs font-bold leading-none text-white transform translate-x-1/2 -translate-y-1/2 bg-red-600 rounded-full hidden">0</span>
+                    </button>
+
+                    <!-- Botão de Contato Atualizado para WhatsApp -->
+                    <a href="https://wa.me/5587981781519?text=Ol%C3%A1%2C%20gostaria%20de%20solicitar%20um%20or%C3%A7amento%20da%20CompreSeguroTecno." target="_blank" class="text-white bg-secondary-green hover:bg-secondary-green/90 px-4 py-2 rounded-lg font-semibold transition-all shadow-md">Fale Conosco (WhatsApp)</a>
+                </nav>
+
+                <!-- Botão do Menu Mobile (Hamburguer) e Carrinho (Mobile) -->
+                <div class="md:hidden flex items-center space-x-3">
+                     <!-- Ícone do Carrinho de Compras (Mobile) -->
+                    <button id="cart-button-mobile" class="relative p-2 rounded-full text-primary-blue hover:bg-gray-100 transition-all">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"></path></svg>
+                        <span id="cart-count-mobile" class="absolute top-0 right-0 inline-flex items-center justify-center px-2 py-1 text-xs font-bold leading-none text-white transform translate-x-1/2 -translate-y-1/2 bg-red-600 rounded-full hidden">0</span>
+                    </button>
+                    <!-- Botão de Menu -->
+                    <button id="menu-button" class="p-2 rounded-lg text-primary-blue hover:bg-gray-100 transition-all">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"></path></svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Menu Mobile Dropdown -->
+        <div id="mobile-menu" class="hidden md:hidden absolute w-full bg-white shadow-xl">
+            <a href="#informatica" class="block px-4 py-3 text-gray-700 hover:bg-gray-50 border-t border-gray-100">Informática</a>
+            <a href="#seguranca" class="block px-4 py-3 text-gray-700 hover:bg-gray-50 border-t border-gray-100">Câmeras de Segurança</a>
+            <a href="#solar" class="block px-4 py-3 text-gray-700 hover:bg-gray-50 border-t border-gray-100">Energia Solar</a>
+            <!-- Botão de Contato Atualizado para WhatsApp -->
+            <a href="https://wa.me/5587981781519?text=Ol%C3%A1%2C%20gostaria%20de%20solicitar%20um%20or%C3%A7amento%20da%20CompreSeguroTecno." target="_blank" class="block px-4 py-3 text-white bg-secondary-green text-center font-semibold">Fale Conosco (WhatsApp)</a>
+        </div>
+    </header>
+
+    <!-- Seção Principal (Hero) -->
+    <section id="hero" class="bg-primary-blue text-white py-16 md:py-24">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <h1 class="text-4xl sm:text-5xl lg:text-6xl font-bold mb-4 leading-tight">
+                Tecnologia, Segurança e Sustentabilidade para Você
+            </h1>
+            <p class="text-xl mb-8 opacity-90 max-w-3xl mx-auto">
+                Sua loja completa de produtos de informática, câmeras de segurança de alta performance e projetos personalizados de Energia Solar.
+            </p>
+            <div class="flex justify-center space-x-4">
+                <a href="#produtos" class="bg-secondary-green hover:bg-secondary-green/90 text-white font-bold py-3 px-8 rounded-xl shadow-lg transform hover:scale-105 transition-all">
+                    Ver Produtos de Informática
+                </a>
+                <!-- Botão de Orçamento Solar Atualizado para WhatsApp -->
+                <a href="https://wa.me/5587981781519?text=Ol%C3%A1%2C%20gostaria%20de%20solicitar%20um%20or%C3%A7amento%20solar." target="_blank" class="bg-white hover:bg-gray-100 text-primary-blue font-bold py-3 px-8 rounded-xl shadow-lg transform hover:scale-105 transition-all">
+                    Orçamento Solar (WhatsApp)
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Seção de Destaque das Categorias -->
+    <section id="produtos" class="py-16 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <h2 class="text-3xl font-bold text-center mb-12">Nossas Categorias em Destaque</h2>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                
+                <!-- Card 1: Informática -->
+                <div id="informatica" class="bg-gray-50 p-6 rounded-xl shadow-lg hover:shadow-2xl transition-all border-t-4 border-primary-blue">
+                    <div class="text-4xl text-primary-blue mb-4">💻</div>
+                    <h3 class="text-xl font-semibold mb-3">Informática & Eletrônicos</h3>
+                    <p class="text-gray-600 mb-4">Tudo para o seu setup, escritório ou casa. Notebooks, Desktops, Monitores, Periféricos e Acessórios.</p>
+                    <a href="#" class="text-primary-blue font-semibold hover:underline">Ver Linha Completa &rarr;</a>
+                </div>
+
+                <!-- Card 2: Segurança -->
+                <div id="seguranca" class="bg-gray-50 p-6 rounded-xl shadow-lg hover:shadow-2xl transition-all border-t-4 border-secondary-green">
+                    <div class="text-4xl text-secondary-green mb-4">📹</div>
+                    <h3 class="text-xl font-semibold mb-3">Câmeras e Sistemas de Segurança</h3>
+                    <p class="text-gray-600 mb-4">Proteja o que é seu com a tecnologia mais avançada: CFTV, Alarmes, DVRs e Instalação Profissional.</p>
+                    <a href="#" class="text-secondary-green font-semibold hover:underline">Solicitar Orçamento &rarr;</a>
+                </div>
+
+                <!-- Card 3: Energia Solar -->
+                <div id="solar" class="bg-gray-50 p-6 rounded-xl shadow-lg hover:shadow-2xl transition-all border-t-4 border-amber-500">
+                    <div class="text-4xl text-amber-500 mb-4">☀️</div>
+                    <h3 class="text-xl font-semibold mb-3">Projetos de Energia Solar</h3>
+                    <p class="text-gray-600 mb-4">Reduza sua conta de luz e contribua para um futuro sustentável. Soluções On-Grid e Off-Grid.</p>
+                    <a href="energiasolar.html" class="text-amber-600 font-semibold hover:underline">Simular Economia &rarr;</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Seção de Produtos/Galeria Mockup (Informática/Câmeras) -->
+    <section class="py-16 bg-background-light">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <h2 class="text-3xl font-bold text-center mb-12">Produtos em Destaque</h2>
+            
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-6">
+                
+                <!-- Produto 1: Notebook (ID: 1) -->
+                <div class="bg-white rounded-lg shadow-lg overflow-hidden transition-all hover:shadow-xl hover:scale-[1.02]">
+                    <img src="https://th.bing.com/th/id/OIP.Pv-qx7Ny0vayyLoUsGGJeQHaHa?w=188&h=187&c=7&r=0&o=7&pid=1.7&rm=3" alt="Gerador Solar de Alta Performance" class="w-full h-32 md:h-48 object-cover">
+                    <div class="p-4">
+                        <h3 class="font-semibold text-lg mb-1 truncate">Gerador Solar</h3>
+                        <p class="text-sm text-gray-500 mb-2">Inversor 3k, Paineis 585W</p>
+                        <p class="text-xl font-bold text-primary-blue">R$ 7.999,00</p>
+                        <button data-product-id="1" class="add-to-cart-btn w-full mt-3 bg-secondary-green text-white py-2 rounded-lg text-sm font-semibold hover:bg-secondary-green/90 transition-all">Comprar</button>
+                    </div>
+                </div>
+
+                <!-- Produto 2: Câmera Dome (ID: 2) -->
+                <div class="bg-white rounded-lg shadow-lg overflow-hidden transition-all hover:shadow-xl hover:scale-[1.02]">
+                    <img src="https://encrypted-tbn2.gstatic.com/shopping?q=tbn:ANd9GcSvjXDmP5iO1CjWKDT-VbIqWvwWcQ8blYrLOy51XYSVt3kazOBMK31bXvmjYj8Vwx_Qg_UBvgKww6NjuZP13h-UZWpwh3lrMp6e25nb8m9oWVCUFhO0Ns2r" alt="Câmera Dome de Segurança 4K" class="w-full h-32 md:h-48 object-cover">
+                    <div class="p-4">
+                        <h3 class="font-semibold text-lg mb-1 truncate">Câmera Dome IP 4K Pro</h3>
+                        <p class="text-sm text-gray-500 mb-2">Visão Noturna, Resistente à Água</p>
+                        <p class="text-xl font-bold text-secondary-green">R$ 1.750,00</p>
+                        <button data-product-id="2" class="add-to-cart-btn w-full mt-3 bg-secondary-green text-white py-2 rounded-lg text-sm font-semibold hover:bg-secondary-green/90 transition-all">Comprar</button>
+                    </div>
+                </div>
+
+                <!-- Produto 3: Kit Teclado e Mouse (ID: 3) -->
+                <div class="bg-white rounded-lg shadow-lg overflow-hidden transition-all hover:shadow-xl hover:scale-[1.02]">
+                    <img src="https://placehold.co/400x300/1e40af/ffffff?text=Kit+Periféricos" alt="Kit Teclado Mecânico e Mouse RGB" class="w-full h-32 md:h-48 object-cover">
+                    <div class="p-4">
+                        <h3 class="font-semibold text-lg mb-1 truncate">Kit Teclado Mecânico RGB</h3>
+                        <p class="text-sm text-gray-500 mb-2">Alta performance para jogos</p>
+                        <p class="text-xl font-bold text-primary-blue">R$ 299,00</p>
+                        <button data-product-id="3" class="add-to-cart-btn w-full mt-3 bg-secondary-green text-white py-2 rounded-lg text-sm font-semibold hover:bg-secondary-green/90 transition-all">Comprar</button>
+                    </div>
+                </div>
+
+                <!-- Produto 4: DVR 8 Canais (ID: 4) -->
+                <div class="bg-white rounded-lg shadow-lg overflow-hidden transition-all hover:shadow-xl hover:scale-[1.02]">
+                    <img src="https://a-static.mlcdn.com.br/800x560/dvr-intelbras-8-canais-mhdx-1208-multi-hd-5-em-1/esh0p/491p/b16003113a76f998df902179102a5500.jpeg" alt="Gravador Digital DVR 8 Canais" class="w-full h-32 md:h-48 object-cover">
+                    <div class="p-4">
+                        <h3 class="font-semibold text-lg mb-1 truncate">DVR 8 Canais Full HD</h3>
+                        <p class="text-sm text-gray-500 mb-2">Acesso remoto via App</p>
+                        <p class="text-xl font-bold text-secondary-green">R$ 780,00</p>
+                        <button data-product-id="4" class="add-to-cart-btn w-full mt-3 bg-secondary-green text-white py-2 rounded-lg text-sm font-semibold hover:bg-secondary-green/90 transition-all">Comprar</button>
+                    </div>
+                </div>
+            </div>
+            <div class="text-center mt-12">
+                <a href="#" class="text-lg font-semibold text-primary-blue hover:text-primary-blue/80 transition-all border-b-2 border-primary-blue/50 pb-1">Ver todos os produtos &rarr;</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Seção de CTA de Energia Solar (Foco em Serviço) -->
+    <section id="solar-cta" class="py-20 bg-primary-blue/10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <h2 class="text-3xl md:text-4xl font-bold text-gray-800 mb-4">Gere Sua Própria Energia. Economize 95%!</h2>
+            <p class="text-xl text-gray-600 mb-8 max-w-4xl mx-auto">
+                Desenvolvemos, fornecemos e instalamos o projeto de Energia Solar ideal para sua casa ou empresa. Fale com um especialista.
+            </p>
+            <!-- Botão de Orçamento Solar CTA Atualizado para WhatsApp -->
+            <a href="https://wa.me/5587981781519?text=Ol%C3%A1%2C%20gostaria%20de%20solicitar%20um%20or%C3%A7amento%20solar%20detalhado." target="_blank" class="inline-block bg-amber-500 hover:bg-amber-600 text-white font-bold py-4 px-10 rounded-xl text-lg shadow-xl transform hover:scale-105 transition-all">
+                Quero um Orçamento Gratuito de Energia Solar (WhatsApp)
+            </a>
+        </div>
+    </section>
+
+    <!-- Seção Sobre a Empresa / Credibilidade -->
+    <section class="py-16 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="md:flex md:items-center md:space-x-12">
+                <div class="md:w-1/2 mb-6 md:mb-0">
+                    <img src="https://placehold.co/600x400/1e40af/ffffff?text=Quem+Somos" alt="Ilustração de equipe trabalhando" class="rounded-xl shadow-2xl object-cover">
+                </div>
+                <div class="md:w-1/2">
+                    <h2 class="text-3xl font-bold text-gray-800 mb-4">Nossa Missão é a Sua Satisfação</h2>
+                    <p class="text-gray-600 mb-4">
+                        A Compre Seguro Tecno nasceu com o propósito de levar o melhor da tecnologia, segurança e sustentabilidade para nossos clientes. Trabalhamos com marcas líderes e oferecemos um atendimento técnico especializado.
+                    </p>
+                    <p class="text-gray-600 mb-6 font-semibold">
+                        CNPJ: <span class="text-primary-blue">27.759.235.0001-18</span> | Desde 2017 no mercado.
+                    </p>
+                    <a href="https://wa.me/5587981781519?text=Ol%C3%A1%2C%20gostaria%20de%20falar%20sobre%20a%20empresa." target="_blank" class="text-primary-blue font-semibold hover:underline flex items-center">
+                        Fale Conosco no WhatsApp
+                        <svg class="w-4 h-4 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Rodapé -->
+    <footer id="contato" class="bg-gray-800 text-white py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                
+                <!-- Coluna 1: Informações da Empresa -->
+                <div>
+                    <h3 class="text-xl font-bold mb-4 text-secondary-green">Compre Seguro Tecno</h3>
+                    <p class="text-gray-400 text-sm">Sua parceira em tecnologia, segurança e sustentabilidade.</p>
+                    <p class="text-gray-400 text-sm mt-4">CNPJ: 27.759.235.0001-18</p>
+                </div>
+
+                <!-- Coluna 2: Links Rápidos -->
+                <div>
+                    <h3 class="text-xl font-semibold mb-4 border-b border-gray-700 pb-1">Mapa do Site</h3>
+                    <ul class="space-y-2">
+                        <li><a href="#informatica" class="text-gray-400 hover:text-white transition-all">Informática</a></li>
+                        <li><a href="#seguranca" class="text-gray-400 hover:text-white transition-all">Segurança</a></li>
+                        <li><a href="#solar" class="text-gray-400 hover:text-white transition-all">Energia Solar</a></li>
+                        <!-- Link Fale Conosco Atualizado para WhatsApp -->
+                        <li><a href="https://wa.me/5587981781519" target="_blank" class="text-gray-400 hover:text-white transition-all">Fale Conosco (WhatsApp)</a></li>
+                    </ul>
+                </div>
+
+                <!-- Coluna 3: Contato Rápido (Atualizado com links reais) -->
+                <div>
+                    <h3 class="text-xl font-semibold mb-4 border-b border-gray-700 pb-1">Contato Rápido</h3>
+                    
+                    <!-- Email Clicável -->
+                    <p class="text-gray-400 mb-2 flex items-center">
+                        <span class="mr-2 text-secondary-green">📧</span>
+                        <a href="mailto:compresegurotecno@gmail.com?subject=Contato%20via%20Site%20CompreSeguroTecno" class="hover:text-white transition-all">compresegurotecno@gmail.com</a>
+                    </p>
+                    
+                    <!-- WhatsApp Clicável -->
+                    <p class="text-gray-400 mb-2 flex items-center">
+                        <span class="mr-2 text-secondary-green">📲</span>
+                        <a href="https://wa.me/5587981781519" target="_blank" class="hover:text-white transition-all">(87) 98178-1519 (WhatsApp)</a>
+                    </p>
+                    
+                    <p class="text-gray-400 mt-4">Endereço: Rua da Tecnologia, 123 - SP</p>
+                </div>
+                
+                <!-- Coluna 4: Redes Sociais (Mockup) -->
+                <div>
+                    <h3 class="text-xl font-semibold mb-4 border-b border-gray-700 pb-1">Redes Sociais</h3>
+                    <div class="flex space-x-4 text-2xl">
+                        <a href="#" class="text-gray-400 hover:text-primary-blue transition-all">F</a>
+                        <a href="#" class="text-gray-400 hover:text-primary-blue transition-all">I</a>
+                        <a href="#" class="text-gray-400 hover:text-primary-blue transition-all">L</a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="mt-8 pt-8 border-t border-gray-700 text-center">
+                <p class="text-sm text-gray-500">&copy; 2024 Compre Seguro Tecno. Todos os direitos reservados.</p>
+            </div>
+        </div>
+    </footer>
+    
+    <!-- Modal do Carrinho de Compras (Sidebar) -->
+    <div id="cart-modal" class="fixed inset-0 bg-gray-900 bg-opacity-50 z-[100] hidden">
+        <!-- O container do carrinho (visível) -->
+        <div id="cart-sidebar" class="fixed top-0 right-0 w-full md:w-96 h-full bg-white shadow-2xl transform translate-x-full transition-transform duration-300 ease-in-out p-6 overflow-y-auto">
+            <div class="flex justify-between items-center pb-4 border-b border-gray-200">
+                <h3 class="text-2xl font-bold text-primary-blue">🛒 Seu Carrinho</h3>
+                <button id="close-cart-button" class="text-gray-400 hover:text-gray-800 transition-all">
+                    <!-- Ícone de fechar (X) -->
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+                </button>
+            </div>
+
+            <!-- Lista de Itens do Carrinho -->
+            <div id="cart-items-container" class="py-4 space-y-4 min-h-[100px]">
+                <p class="text-gray-500 text-center mt-10" id="empty-cart-message">Seu carrinho está vazio.</p>
+            </div>
+            
+            <!-- Total e Checkout (Sempre visível no final da sidebar) -->
+            <div id="cart-summary" class="bg-white pt-4 border-t border-gray-200 sticky bottom-0">
+                <div class="flex justify-between items-center text-xl font-bold mb-4">
+                    <span>Total:</span>
+                    <span id="cart-total" class="text-secondary-green">R$ 0,00</span>
+                </div>
+                
+                <a href="#" target="_blank" id="checkout-button" class="w-full block text-center bg-primary-blue hover:bg-primary-blue/90 text-white font-bold py-3 rounded-lg shadow-lg transition-all" style="display: none;">
+                    Finalizar Pedido (WhatsApp)
+                </a>
+                <p class="text-xs text-gray-500 text-center mt-2" id="checkout-message" style="display: none;">Clique para enviar a lista de itens via WhatsApp.</p>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- Scripts JavaScript -->
+    <script>
+        // --- Definição dos Produtos (Para facilitar a adição ao carrinho) ---
+        const products = [
+            { id: 1, name: 'Gerador Solar 450 KWh/Mes"', price: 7999.00 },
+            { id: 2, name: 'Câmera Dome IP 4K Pro', price: 1750.00 },
+            { id: 3, name: 'Kit Teclado Mecânico RGB', price: 299.00 },
+            { id: 4, name: 'DVR 8 Canais Full HD', price: 780.00 },
+            // Pode adicionar mais produtos aqui no futuro
+        ];
+
+        // --- Estado Global do Carrinho (usando localStorage para persistência simples) ---
+        let cart = JSON.parse(localStorage.getItem('compresegurotecno_cart')) || [];
+
+        // --- Elementos DOM ---
+        const cartModal = document.getElementById('cart-modal');
+        const cartSidebar = document.getElementById('cart-sidebar');
+        const cartButton = document.getElementById('cart-button'); // Desktop
+        const cartButtonMobile = document.getElementById('cart-button-mobile'); // Mobile
+        const closeCartButton = document.getElementById('close-cart-button');
+        const cartCountElements = [document.getElementById('cart-count'), document.getElementById('cart-count-mobile')];
+        const cartItemsContainer = document.getElementById('cart-items-container');
+        const cartTotalElement = document.getElementById('cart-total');
+        const emptyCartMessage = document.getElementById('empty-cart-message');
+        const checkoutButton = document.getElementById('checkout-button');
+        const checkoutMessage = document.getElementById('checkout-message');
+        
+        // --- Funções Auxiliares ---
+
+        // Formata o valor numérico para moeda brasileira (R$)
+        function formatCurrency(value) {
+            return value.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+        }
+
+        // Abre o modal do carrinho
+        function openCart() {
+            cartModal.classList.remove('hidden');
+            // Remove a classe de transformação para fazer a barra lateral deslizar para dentro
+            setTimeout(() => {
+                cartSidebar.classList.remove('translate-x-full');
+            }, 10);
+        }
+
+        // Fecha o modal do carrinho
+        function closeCart() {
+            // Adiciona a classe de transformação para deslizar para fora
+            cartSidebar.classList.add('translate-x-full');
+            // Oculta o modal completamente após a transição
+            setTimeout(() => {
+                cartModal.classList.add('hidden');
+            }, 300);
+        }
+
+        // Adiciona um produto ao carrinho
+        function addToCart(productId) {
+            const product = products.find(p => p.id === productId);
+
+            if (product) {
+                const existingItem = cart.find(item => item.id === productId);
+
+                if (existingItem) {
+                    existingItem.quantity += 1;
+                } else {
+                    cart.push({ ...product, quantity: 1 });
+                }
+                
+                // Salva o carrinho no armazenamento local
+                localStorage.setItem('compresegurotecno_cart', JSON.stringify(cart));
+                updateCartDisplay();
+                openCart(); // Abre o carrinho ao adicionar um item
+            } else {
+                console.error('Produto não encontrado:', productId);
+            }
+        }
+        
+        // Remove um item completamente do carrinho
+        function removeItem(productId) {
+            cart = cart.filter(item => item.id !== productId);
+            localStorage.setItem('compresegurotecno_cart', JSON.stringify(cart));
+            updateCartDisplay();
+        }
+
+        // Renderiza os itens na barra lateral e atualiza o total
+        function updateCartDisplay() {
+            cartItemsContainer.innerHTML = '';
+            let total = 0;
+            let totalItems = 0;
+
+            if (cart.length === 0) {
+                emptyCartMessage.classList.remove('hidden');
+                checkoutButton.style.display = 'none';
+                checkoutMessage.style.display = 'none';
+            } else {
+                emptyCartMessage.classList.add('hidden');
+                checkoutButton.style.display = 'block';
+                checkoutMessage.style.display = 'block';
+                
+                let whatsappItems = [];
+
+                cart.forEach(item => {
+                    const itemTotal = item.price * item.quantity;
+                    total += itemTotal;
+                    totalItems += item.quantity;
+                    
+                    // Adiciona o item à lista para a mensagem do WhatsApp
+                    whatsappItems.push(`${item.quantity}x ${item.name} (${formatCurrency(itemTotal)})`);
+
+                    const itemHtml = `
+                        <div class="flex items-center justify-between p-3 bg-gray-50 rounded-lg shadow-sm">
+                            <div class="flex-1">
+                                <h4 class="font-semibold text-sm truncate">${item.name}</h4>
+                                <p class="text-xs text-gray-500">${formatCurrency(item.price)} x ${item.quantity}</p>
+                            </div>
+                            <div class="flex items-center space-x-2">
+                                <span class="font-bold text-sm text-primary-blue">${formatCurrency(itemTotal)}</span>
+                                <button data-id="${item.id}" class="remove-item-btn text-red-500 hover:text-red-700 transition-all p-1 rounded-full">
+                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path></svg>
+                                </button>
+                            </div>
+                        </div>
+                    `;
+                    cartItemsContainer.insertAdjacentHTML('beforeend', itemHtml);
+                });
+                
+                // Atualiza o link do WhatsApp
+                const whatsappMessage = 
+                    `Ol%C3%A1%2C%20gostaria%20de%20finalizar%20meu%20pedido.%0A%0A` +
+                    `*Itens no Carrinho*%3A%0A%0A` +
+                    whatsappItems.join('%0A') +
+                    `%0A%0A` +
+                    `*Total*%3A%20${formatCurrency(total).replace(/\s/g, '%20')}.%0A%0A` +
+                    `Aguardando%20confirma%C3%A7%C3%A3o%20e%20op%C3%A7%C3%B5es%20de%20pagamento.`;
+                
+                checkoutButton.href = `https://wa.me/5587981781519?text=${whatsappMessage}`;
+            }
+
+            // Atualiza o total e o contador de itens
+            cartTotalElement.textContent = formatCurrency(total);
+            cartCountElements.forEach(el => {
+                el.textContent = totalItems;
+                if (totalItems > 0) {
+                    el.classList.remove('hidden');
+                } else {
+                    el.classList.add('hidden');
+                }
+            });
+
+            // Re-adiciona listeners aos botões de remoção
+            document.querySelectorAll('.remove-item-btn').forEach(button => {
+                button.addEventListener('click', (e) => {
+                    const productId = parseInt(e.currentTarget.dataset.id);
+                    removeItem(productId);
+                });
+            });
+        }
+
+        // --- Inicialização e Listeners de Eventos ---
+        document.addEventListener('DOMContentLoaded', () => {
+            // 1. Listeners dos botões "Comprar"
+            document.querySelectorAll('.add-to-cart-btn').forEach(button => {
+                button.addEventListener('click', (e) => {
+                    const productId = parseInt(e.currentTarget.dataset.productId);
+                    addToCart(productId);
+                });
+            });
+
+            // 2. Listeners do Menu Mobile
+            document.getElementById('menu-button').addEventListener('click', function() {
+                document.getElementById('mobile-menu').classList.toggle('hidden'); 
+            });
+
+            document.querySelectorAll('#mobile-menu a').forEach(item => {
+                item.addEventListener('click', function() {
+                    document.getElementById('mobile-menu').classList.add('hidden');
+                });
+            });
+
+            // 3. Listeners do Carrinho
+            [cartButton, cartButtonMobile].forEach(btn => {
+                if (btn) btn.addEventListener('click', openCart);
+            });
+            closeCartButton.addEventListener('click', closeCart);
+            // Fechar ao clicar fora (no overlay)
+            cartModal.addEventListener('click', (e) => {
+                if (e.target.id === 'cart-modal') {
+                    closeCart();
+                }
+            });
+            
+            // 4. Carrega o estado inicial do carrinho
+            updateCartDisplay();
+        });
+    </script>
+</body>
+</html>
